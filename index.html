@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flash Player</title>
+  <style>
+    body {
+      background-color: #000000;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+  </style>
+</head>
+
+<body>
+  <embed id="flash-embed" width="850" height="600"></embed>
+
+  <script src="/flashplayer/ruffle.js"></script>
+  <script>
+    // Minimal mapping: game name -> flashtest number
+    const gameList = {
+        "electricman2": 1,
+        "RedAndBlueBalls": 1,
+        "papaspizzeria": 1,
+        "dadnme": 1,
+        "fancypants": 1,
+        "PapasPizzeria": 1,
+        "theworldshardestgame2": 1,
+        "bloxorz": 1,
+        "super_mario_flash": 1,
+        "alien_hominid": 1,
+        "gunblood": 1,
+        "ducklife2": 1,
+        "fbwgthe-forest-temple": 1,
+        "ultimate_flash_sonic": 1,
+        "riddleschool2": 1,
+        "color_combat": 1,
+        "this_is_the_only_level": 1,
+        "ducklife": 1,
+        "stickrpg": 1,
+        "collderix": 1,
+        "run2": 1,
+        "bloodyrage": 1,
+        "LearntoFly": 1,
+        "miniputt": 1,
+        "theworldshardestgame": 1,
+        "run": 1,
+        "riddleschool": 1,
+        "apple_shooter": 1,
+        "bloonstd": 1,
+        "redball": 1,
+        "duckhunt": 1,
+        "defend_castle": 1,
+        "Donkey_Kong": 1,
+        "bubble-shooter": 1,
+        "line-rider": 1,
+        "cubefield": 1,
+        "pong": 1,
+        "pacman": 1,
+        "asteroids": 1,
+        "tetris": 1,
+        "toss_the_turtle": 2,
+        "ace_gangster_taxi": 2,
+        "rs4": 2,
+        "redball42": 2,
+        "ducklife3": 2,
+        "PapasPancakeria": 2,
+        "redball43": 2,
+        "TheImpossibleQuiz": 2,
+        "InfiltratingtheAirship": 3,
+        "escapingtheprison": 3,
+        "Meat_Boy": 3,
+        "Learn2Fly2": 3,
+        "FPAWorldPart1": 4,
+        "theimpossiblequiz2": 4,
+        "Portal": 4,
+        "commando": 4,
+        "new_york_shark": 5,
+        "FPA2": 5,
+        "RedAndBlueBalls2": 5,
+        "RedAndBlueBalls3": 5,
+        "redball41": 5,
+        "FPAWorldPart2": 6,
+        "supermario63": 6,
+        "FPA3": 7,
+        "stealingthediamond": 7,
+        "fleeingthecomplex": 8,
+        "abobos_big_adventure": 8,
+        "ltf3": 9,
+        "riddleschool5": 9,
+        "riddleschool3": 9,
+        "hobo_prison_brawl": 9,
+        "hobo": 9,
+        "PapasFreezeria": 10,
+        "fbwgthe-cristal-temple": 10,
+        "miami-shark": 10,
+        "my_friend_pedro": 10,
+        "Mario_Combat": 10,
+        "fbwgthe-light-temple": 10,
+        "smileyswar": 10,
+        "papaburger": 10,
+        "fbwgthe-ice-temple": 10,
+        "age_of_war": 10,
+        "breakingthebank": 10,
+        "PapasBurgeria": 10
+    };
+
+    // Function to get query parameter value
+    function getQueryParam(param) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+
+    const gameName = getQueryParam('g');
+
+    if (gameName && gameList[gameName] !== undefined) {
+      const number = gameList[gameName];
+      const embedElement = document.getElementById('flash-embed');
+      // Construct the URL dynamically
+      embedElement.src = `https://cdn.jsdelivr.net/gh/betterchili/flashtest${number}/${gameName}.swf`;
+    } else {
+      console.error('Game not found or not specified in the query string.');
+    }
+  </script>
+</body>
+
+</html>
